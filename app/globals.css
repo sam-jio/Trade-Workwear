@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — Trade Workwear v2 (modern industrial).
+  Source of truth: CLAUDE.md Section 4. Do not introduce values outside this file.
+  Spacing discipline: every layout value must be a multiple of 8px.
+  Type weights: 400 regular, 500 medium only. font-semibold / font-bold must not be used.
+
+  Colour migration from v1:
+  - text-steel is now a border colour (#2A2A2A on dark). Use text-slate (Paper) or text-bone (Ink) for secondary type.
+  - Body type on Paper is Charcoal (#1F1F1F), not full Ink. Headings stay Ink.
+  - Body type on Ink is Paper. Secondary type on Ink is Bone.
+*/
+
+@theme {
+  --color-ink: #0A0A0A;
+  --color-surface: #171717;
+  --color-steel: #2A2A2A;
+  --color-charcoal: #1F1F1F;
+  --color-slate: #4A4A4A;
+  --color-bone: #8A8580;
+  --color-stone: #1A1A1A;
+  --color-concrete: #E5E5E0;
+  --color-paper: #FAFAF7;
+  --color-accent: #FF5A1F;
+  --color-accent-hover: #E84A12;
+  --color-success: #2EAF65;
+  --color-warning: #E89020;
+  --color-error: #E14B4B;
+
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --container-read: 42.5rem;
+  --container-shell: 75rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/*
+  Type utilities. Apply to semantic HTML rather than scattering size, weight, tracking, and leading across markup.
+  Hero and stat numerals use clamp() to scale across the responsive range from the brief.
+*/
+
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 7vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@utility type-caption {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+@utility type-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+@utility type-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(6rem, 12vw, 9rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@utility type-stat-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@utility type-stat-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@utility type-stat-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Section-padding utilities — v2 increases from 96/64 to 120/80 to give dark sections breathing room. */
+@utility py-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+
+  @media (min-width: 768px) {
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
+  }
+}
+
+/*
+  Angular section transitions. Where a dark (Ink) section meets a light (Paper) section,
+  the dark section's boundary is clipped at a slight angle (~3° desktop, slightly steeper
+  on narrower viewports) so the dark/light seam reads as an industrial fold rather than a
+  flat horizontal stripe. Apply only on dark sections — the page bg (Paper) shows through
+  the clipped triangle.
+
+  32px fixed clip allowance keeps the angle subtle on desktop, more pronounced on mobile.
+  Sections retain py-section; the clip cuts into the padding area, not into content.
+*/
+
+@utility angle-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%);
+}
+
+@utility angle-top {
+  clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%);
+}
+
+@utility angle-both {
+  clip-path: polygon(0 32px, 100% 0, 100% calc(100% - 32px), 0 100%);
+}
