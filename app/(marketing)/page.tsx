@@ -526,25 +526,20 @@ function SocialProof() {
         </div>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* TODO: replace with real client quote from StarTrack - placeholder voice draft pending sign-off */}
+          {/* TODO: confirm customer sign-off on display of these quotes before launch. */}
           <Testimonial
-            quote={"Ordering used to take an afternoon every month. Now it’s two clicks and the gear shows up in a week. The hours we’ve got back are the real return."}
-            name="Hannah Reid"
-            role="Procurement Manager"
+            quote="The team has been outstanding, providing uniform support and expanding to our NSW and VIC depots. They keep our teams looking professional and are a valued and trusted partner."
+            name="Hayley James"
             company="StarTrack"
           />
-          {/* TODO: replace with real client quote from Workfast - placeholder voice draft pending sign-off */}
           <Testimonial
-            quote={"We were sceptical about the turnaround claim - every supplier overpromises. They’ve hit around 7 days on every order we’ve placed since switching. No drama, no missed deadlines, no excuses."}
-            name="Mark Donnelly"
-            role="Operations Lead"
+            quote="Our experience has been exceptional, consistently delivering high quality custom products. Commitment to quality, timely deliveries, and excellent customer service make them our go-to partner."
+            name="Ben Horton"
             company="Workfast"
           />
-          {/* TODO: replace with real client quote from Aurora Energy - placeholder voice draft pending sign-off */}
           <Testimonial
-            quote={"What sold us was that they handle the workwear and the print and the merch out of the same facility. Three suppliers down to one. Our finance team noticed before anyone else."}
-            name="Priya Singh"
-            role="Head of Procurement"
+            quote={"We've had an excellent experience with this team. Their commitment to quality, dependable delivery, and outstanding customer service make them our first choice for custom products."}
+            name="Jessica Metcalfe"
             company="Aurora Energy"
           />
         </div>
@@ -557,12 +552,10 @@ function SocialProof() {
 function Testimonial({
   quote,
   name,
-  role,
   company,
 }: {
   quote: string;
   name: string;
-  role: string;
   company: string;
 }) {
   return (
@@ -571,7 +564,7 @@ function Testimonial({
         &ldquo;{quote}&rdquo;
       </blockquote>
       <figcaption className="type-caption text-slate">
-        {name}, {role}, {company}
+        {name}, {company}
       </figcaption>
     </figure>
   );

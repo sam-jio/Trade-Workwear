@@ -16,5 +16,11 @@ yarn-error.log*
 *.pem
 
 .vercel
-.tsbuildinfo
+*.tsbuildinfo
 next-env.d.ts
+
+# Claude Code local config — machine-specific, not shared
+.claude/
+
+# Unrelated documents that ended up in the project directory
+*.pdf
